@@ -80,9 +80,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 弹窗函数
     function showPersonModal(person) {
+        const lifeSpan = person.death ? `${person.birth}-${person.death}` : `${person.birth}-至今`;
         modalBody.innerHTML = `
             <div class="person-modal">
                 <h3>${person.name}</h3>
+                <div class="event-year">${lifeSpan}</div>
                 <p class="person-summary">${person.summary || '暂无简介'}</p>
                 <div class="modal-footer-btn">
                     <button class="btn-modal" id="gotoPersonBtn">📖 查看完整档案</button>
@@ -116,9 +118,10 @@ document.addEventListener('DOMContentLoaded', function () {
         const persons = timelineData.persons.filter(p => p.era === era.name);
         const events = timelineData.events.filter(e => e.era === era.name);
 
-        const personsHtml = persons.map(p =>
-            `<li><a href="${p.url}" target="_blank">${p.name}</a></li>`
-        ).join('');
+        const personsHtml = persons.map(p => {
+            const lifeSpan = p.death ? `${p.birth}-${p.death}` : `${p.birth}-至今`;
+            return `<li><a href="${p.url}" target="_blank">${p.name}（${lifeSpan}）</a></li>`;
+        }).join('');
 
         const eventsHtml = events.map(e =>
             `<li><a href="${e.url}" target="_blank">${e.name}（${e.year}）</a></li>`
@@ -186,19 +189,13 @@ document.addEventListener('DOMContentLoaded', function () {
         timelineData.persons.forEach(person => {
             const x = yearToX(person.birth);
 
+            const lifeSpan = person.death ? `${person.birth}-${person.death}` : `${person.birth}-至今`;
             const dot = document.createElement('div');
             dot.className = 'person-dot';
             dot.style.left = x + 'px';
+            dot.title = `${person.name}（${lifeSpan}）`;
             dot.onclick = () => showPersonModal(person);
             row.appendChild(dot);
-
-            const name = document.createElement('div');
-            name.className = 'person-name';
-            name.style.left = x + 'px';
-            const lifeSpan = person.death ? `${person.birth}-${person.death}` : `${person.birth}-至今`;
-            name.textContent = `${person.name}（${lifeSpan}）`;
-            name.onclick = () => showPersonModal(person);
-            row.appendChild(name);
         });
 
         return row;
@@ -217,15 +214,9 @@ document.addEventListener('DOMContentLoaded', function () {
             const diamond = document.createElement('div');
             diamond.className = 'event-diamond';
             diamond.style.left = x + 'px';
+            diamond.title = `${event.name}（${event.year}）`;
             diamond.onclick = () => showEventModal(event);
             row.appendChild(diamond);
-
-            const name = document.createElement('div');
-            name.className = 'event-name';
-            name.style.left = x + 'px';
-            name.textContent = event.name;
-            name.onclick = () => showEventModal(event);
-            row.appendChild(name);
         });
 
         return row;
@@ -295,9 +286,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!mapContainer) return;
         if (map) { map.remove(); map = null; currentMarkers = []; }
         map = L.map('map', { backgroundColor: '#f5f0eb' }).setView([35, 105], 4);
-        L.tileLayer('https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}', {
+        // 多子域轮换，避免单节点限流导致瓦片加载失败（地图出现空洞/一块一块）
+        L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}', {
+            subdomains: ['1', '2', '3', '4'],
             attribution: '© 高德地图',
-            maxZoom: 18
+            maxZoom: 18,
+            crossOrigin: true,
+            updateWhenZooming: false,
+            keepBuffer: 4
         }).addTo(map);
 
         allWomen.forEach(woman => {
@@ -337,7 +333,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const group = L.featureGroup(currentMarkers);
             map.fitBounds(group.getBounds().pad(0.2));
         }
-        setTimeout(() => map?.invalidateSize(), 150);
+        // 容器可见后强制重算尺寸并刷新瓦片，避免出现灰块/错位
+        setTimeout(() => {
+            if (map) {
+                map.invalidateSize();
+                map.eachLayer(layer => {
+                    if (layer instanceof L.TileLayer) layer.redraw();
+                });
+            }
+        }, 250);
     }
 
     function initLangButtons() {

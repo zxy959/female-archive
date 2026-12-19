@@ -179,11 +179,11 @@ body {
 }
 
 .label-persons {
-    height: 80px;
+    height: 52px;
 }
 
 .label-events {
-    height: 80px;
+    height: 52px;
 }
 
 .label-eras {
@@ -271,19 +271,19 @@ body {
 /* 人物行 */
 .slice-row-persons {
     position: relative;
-    height: 80px;
+    height: 52px;
 }
 
 .person-dot {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
     background-color: #4a2c2c;
     border-radius: 50%;
     cursor: pointer;
     transition: transform 0.2s;
     z-index: 5;
-    top: 20px;
+    top: 18px;
 }
 
 .person-dot:hover {
@@ -313,13 +313,13 @@ body {
 /* 事件行 */
 .slice-row-events {
     position: relative;
-    height: 80px;
+    height: 52px;
 }
 
 .event-diamond {
     position: absolute;
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     background-color: rgba(153, 178, 189, 0.4);
     border: 1px solid #74a1b4;
     transform: rotate(45deg);
@@ -327,7 +327,7 @@ body {
     cursor: pointer;
     transition: all 0.2s ease;
     z-index: 10;
-    top: 20px;
+    top: 18px;
 }
 
 .event-diamond:hover {
