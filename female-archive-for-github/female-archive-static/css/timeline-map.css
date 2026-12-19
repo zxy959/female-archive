@@ -1,0 +1,523 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f5f0eb 0%, #e8dfd7 100%);
+    min-height: 100vh;
+}
+
+.spacetime-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 20px 40px;
+}
+
+/* 顶部导航 */
+.spacetime-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e0d4c8;
+}
+
+.nav-back {
+    color: #4a2c2c;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    transition: all 0.2s;
+}
+
+.nav-back:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.spacetime-nav h1 {
+    font-size: 1.6rem;
+    color: #4a2c2c;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 4px;
+    border-radius: 50px;
+}
+
+.view-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    color: #4a2c2c;
+}
+
+.view-btn.active {
+    background: #4a2c2c;
+    color: white;
+}
+
+.view-btn:hover:not(.active) {
+    background: rgba(74, 44, 44, 0.1);
+}
+
+/* 视图面板 */
+.view-panel {
+    display: none;
+}
+
+.view-panel.active {
+    display: block;
+}
+
+/* 地图视图 */
+.map-container {
+    height: 550px;
+    width: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0d4c8;
+}
+
+.map-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #8b6b5a;
+}
+
+/* ========== 时间切片视图（左侧固定标签 + 右侧滑动） ========== */
+.slice-container {
+    display: flex;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+/* 左侧固定标签 */
+.slice-labels {
+    width: 110px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-right: 1px solid #e0d4c8;
+}
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a2c2c;
+    text-align: center;
+    padding: 0 8px;
+}
+
+/* 时间标尺行（无标签，占位保持对齐） */
+.label-ruler {
+    height: 70px;
+}
+
+.label-persons {
+    height: 80px;
+}
+
+.label-events {
+    height: 80px;
+}
+
+.label-eras {
+    height: 80px;
+}
+
+/* 右侧可滚动窗口 */
+.slice-window {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: visible;
+    cursor: grab;
+    position: relative;
+    scroll-behavior: smooth;
+}
+
+.slice-window:active {
+    cursor: grabbing;
+}
+
+.slice-canvas {
+    display: inline-block;
+    min-width: 100%;
+    position: relative;
+}
+
+/* 滚动条 */
+.slice-window::-webkit-scrollbar {
+    height: 8px;
+}
+
+.slice-window::-webkit-scrollbar-track {
+    background: #f0e8e0;
+    border-radius: 10px;
+    margin: 0 20px;
+}
+
+.slice-window::-webkit-scrollbar-thumb {
+    background: #c0b0a0;
+    border-radius: 10px;
+}
+
+/* 时间标尺 */
+.slice-ruler {
+    position: relative;
+    height: 70px;
+    border-bottom: 1px solid #d4c5b8;
+}
+
+.ruler-tick {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    background-color: #d4c5b8;
+    transform: translateX(-50%);
+}
+
+.ruler-tick-small {
+    height: 8px;
+}
+
+.ruler-tick-large {
+    height: 16px;
+    background-color: #b8a888;
+}
+
+.ruler-year {
+    position: absolute;
+    font-size: 0.7rem;
+    color: #8b6b5a;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    bottom: 20px;
+}
+
+.ruler-century {
+    position: absolute;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #4a2c2c;
+    transform: translateX(-50%);
+    bottom: 36px;
+}
+
+/* 人物行 */
+.slice-row-persons {
+    position: relative;
+    height: 80px;
+}
+
+.person-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #4a2c2c;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 5;
+    top: 20px;
+}
+
+.person-dot:hover {
+    transform: scale(1.5);
+    background-color: #6b3e3e;
+}
+
+.person-name {
+    position: absolute;
+    font-size: 0.75rem;
+    color: #4a2c2c;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 2px 6px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    top: 32px;
+}
+
+.person-name:hover {
+    background: #4a2c2c;
+    color: white;
+}
+
+/* 事件行 */
+.slice-row-events {
+    position: relative;
+    height: 80px;
+}
+
+.event-diamond {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(153, 178, 189, 0.4);
+    border: 1px solid #74a1b4;
+    transform: rotate(45deg);
+    transform-origin: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+    top: 20px;
+}
+
+.event-diamond:hover {
+    background-color: #2c6e8b;
+    transform: rotate(45deg) scale(1.2);
+    box-shadow: 0 0 6px rgba(44, 110, 139, 0.5);
+}
+
+.event-name {
+    position: absolute;
+    font-size: 0.7rem;
+    color: #78a6ba;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 2px 6px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    top: 36px;
+}
+
+.event-name:hover {
+    background: #2c6e8b;
+    color: white;
+}
+
+/* 时代行 */
+.slice-row-eras {
+    position: relative;
+    height: 80px;
+}
+
+.era-block {
+    position: absolute;
+    top: 15px;
+    height: 50px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.8;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.era-block:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.era-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #4a2c2c;
+    white-space: nowrap;
+}
+
+/* 加载状态 */
+.slice-loading {
+    text-align: center;
+    padding: 60px;
+    color: #8b6b5a;
+    font-size: 0.9rem;
+}
+
+/* 弹窗 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: #4a2c2c;
+}
+
+/* 时代弹窗 */
+.era-modal h3 {
+    color: #4a2c2c;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0d4c8;
+}
+
+.modal-section {
+    margin-bottom: 20px;
+}
+
+.modal-section strong {
+    display: block;
+    color: #4a2c2c;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.modal-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.modal-section li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #e8dfd7;
+    font-size: 0.85rem;
+}
+
+.modal-section li:last-child {
+    border-bottom: none;
+}
+
+.modal-section a {
+    color: #842f2fec;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.modal-section a:hover {
+    text-decoration: underline;
+    color: #b84c4c;
+}
+
+/* 人物弹窗 */
+.person-modal h3 {
+    color: #4a2c2c;
+    margin-bottom: 8px;
+}
+
+.person-summary {
+    margin: 16px 0;
+    line-height: 1.6;
+    color: #5a4a3a;
+}
+
+/* 事件弹窗 */
+.event-modal h3 {
+    color: #4a2c2c;
+    margin-bottom: 4px;
+}
+
+.event-year {
+    color: #8b6b5a;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.event-description {
+    margin: 16px 0;
+    line-height: 1.6;
+    color: #5a4a3a;
+}
+
+.modal-footer-btn {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn-modal {
+    background-color: #4a2c2c;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.btn-modal:hover {
+    background-color: #6b3e3e;
+    transform: translateY(-2px);
+}
+
+/* 移动端 */
+@media (max-width: 700px) {
+    .spacetime-container {
+        padding: 70px 16px 30px;
+    }
+
+    .spacetime-nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .map-container {
+        height: 400px;
+    }
+
+    .slice-labels {
+        width: 70px;
+    }
+
+    .label-row {
+        font-size: 0.7rem;
+    }
+
+    .person-name {
+        font-size: 0.65rem;
+    }
+
+    .era-label {
+        font-size: 0.6rem;
+    }
+}

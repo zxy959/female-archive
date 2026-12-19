@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "玛丽·斯克沃多夫斯卡",
+        "nameEn": "Marie Skłodowska",
+        "year": "1867-1934",
+        "field": "科学",
+        "summaryShort": "首位获得诺贝尔奖的女性，放射性研究的奠基人",
+        "latitude": 48.8584,
+        "longitude": 2.2945,
+        "locationName": "巴黎索邦大学",
+        "locationType": "求学地",
+        "imageUrl": "/images/marie-curie.jpg",
+        "detailUrl": "/person.html?id=1",
+        "era": "modern"
+    },
+    {
+        "id": 5,
+        "name": "秋瑾",
+        "nameEn": "Qiu Jin",
+        "year": "1875-1907",
+        "field": "政治/社会",
+        "summaryShort": "近代民主革命志士，中国女性解放运动先驱",
+        "latitude": 30.0005,
+        "longitude": 120.5802,
+        "locationName": "绍兴轩亭口",
+        "locationType": "就义地",
+        "imageUrl": "/images/qiu-jin.jpg",
+        "detailUrl": "/person.html?id=5",
+        "era": "modern"
+    }
+]

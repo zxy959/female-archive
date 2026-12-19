@@ -1,0 +1,345 @@
+document.addEventListener('DOMContentLoaded', function () {
+
+    let map = null;
+    let currentMarkers = [];
+    let allWomen = [];
+    let timelineData = null;
+
+    // 时间范围：从 1000 年到 2025 年
+    const MIN_YEAR = 1000;
+    const MAX_YEAR = 2025;
+    const YEAR_WIDTH = 5; // 1年 = 5px，200年 = 1000px
+    const TOTAL_WIDTH = (MAX_YEAR - MIN_YEAR) * YEAR_WIDTH;
+
+    const viewMapBtn = document.getElementById('viewMapBtn');
+    const viewTimelineBtn = document.getElementById('viewTimelineBtn');
+    const mapView = document.getElementById('mapView');
+    const timelineView = document.getElementById('timelineView');
+    const sliceLoading = document.getElementById('sliceLoading');
+    const sliceCanvas = document.getElementById('sliceCanvas');
+    const sliceWindow = document.getElementById('sliceWindow');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const defaultView = urlParams.get('view');
+
+    function yearToX(year) {
+        return (year - MIN_YEAR) * YEAR_WIDTH;
+    }
+
+    function switchView(view) {
+        if (view === 'map') {
+            mapView.classList.add('active');
+            timelineView.classList.remove('active');
+            viewMapBtn.classList.add('active');
+            viewTimelineBtn.classList.remove('active');
+            if (!map && allWomen.length > 0) {
+                initMap();
+            } else if (map) {
+                setTimeout(() => map.invalidateSize(), 200);
+            }
+        } else {
+            mapView.classList.remove('active');
+            timelineView.classList.add('active');
+            viewMapBtn.classList.remove('active');
+            viewTimelineBtn.classList.add('active');
+
+            if (timelineData) {
+                renderTimeline();
+            } else {
+                const checkInterval = setInterval(() => {
+                    if (timelineData) {
+                        clearInterval(checkInterval);
+                        renderTimeline();
+                    }
+                }, 100);
+            }
+        }
+    }
+
+    if (defaultView === 'timeline') {
+        switchView('timeline');
+    } else {
+        switchView('map');
+    }
+
+    viewMapBtn.addEventListener('click', () => switchView('map'));
+    viewTimelineBtn.addEventListener('click', () => switchView('timeline'));
+
+    function loadMapData() {
+        return fetch('data/women_full.json')
+            .then(res => res.json())
+            .catch(() => []);
+    }
+
+    function loadTimelineData() {
+        return fetch('data/timeline.json')
+            .then(res => res.json())
+            .then(data => { timelineData = data; return data; })
+            .catch(err => { console.error('加载失败:', err); return null; });
+    }
+
+    // 弹窗函数
+    function showPersonModal(person) {
+        modalBody.innerHTML = `
+            <div class="person-modal">
+                <h3>${person.name}</h3>
+                <p class="person-summary">${person.summary || '暂无简介'}</p>
+                <div class="modal-footer-btn">
+                    <button class="btn-modal" id="gotoPersonBtn">📖 查看完整档案</button>
+                </div>
+            </div>
+        `;
+        modal.style.display = 'flex';
+        document.getElementById('gotoPersonBtn')?.addEventListener('click', () => {
+            window.location.href = person.url;
+        });
+    }
+
+    function showEventModal(event) {
+        modalBody.innerHTML = `
+            <div class="event-modal">
+                <h3>${event.name}</h3>
+                <div class="event-year">${event.year}</div>
+                <p class="event-description">${event.description || '暂无详情'}</p>
+                <div class="modal-footer-btn">
+                    <button class="btn-modal" id="gotoEventBtn">📖 查看详情</button>
+                </div>
+            </div>
+        `;
+        modal.style.display = 'flex';
+        document.getElementById('gotoEventBtn')?.addEventListener('click', () => {
+            window.location.href = event.url;
+        });
+    }
+
+    function showEraModal(era) {
+        const persons = timelineData.persons.filter(p => p.era === era.name);
+        const events = timelineData.events.filter(e => e.era === era.name);
+
+        const personsHtml = persons.map(p =>
+            `<li><a href="${p.url}" target="_blank">${p.name}</a></li>`
+        ).join('');
+
+        const eventsHtml = events.map(e =>
+            `<li><a href="${e.url}" target="_blank">${e.name}（${e.year}）</a></li>`
+        ).join('');
+
+        modalBody.innerHTML = `
+            <div class="era-modal">
+                <h3>${era.name}（${era.start}-${era.end}）</h3>
+                <div class="modal-section">
+                    <strong>✨ 本时代人物</strong>
+                    <ul>${personsHtml || '<li>暂无收录</li>'}</ul>
+                </div>
+                <div class="modal-section">
+                    <strong>🕊️ 本时代事件</strong>
+                    <ul>${eventsHtml || '<li>暂无</li>'}</ul>
+                </div>
+            </div>
+        `;
+        modal.style.display = 'flex';
+    }
+
+    // 渲染时间标尺
+    function renderRuler() {
+        const ruler = document.createElement('div');
+        ruler.className = 'slice-ruler';
+        ruler.style.width = TOTAL_WIDTH + 'px';
+        ruler.style.position = 'relative';
+
+        for (let year = MIN_YEAR; year <= MAX_YEAR; year += 10) {
+            const x = yearToX(year);
+            const isLarge = year % 50 === 0;
+
+            const tick = document.createElement('div');
+            tick.className = `ruler-tick ${isLarge ? 'ruler-tick-large' : 'ruler-tick-small'}`;
+            tick.style.left = x + 'px';
+            ruler.appendChild(tick);
+
+            if (isLarge) {
+                const yearMark = document.createElement('div');
+                yearMark.className = 'ruler-year';
+                yearMark.style.left = x + 'px';
+                yearMark.textContent = year;
+                ruler.appendChild(yearMark);
+            }
+
+            if (year % 100 === 0) {
+                const centuryMark = document.createElement('div');
+                centuryMark.className = 'ruler-century';
+                centuryMark.style.left = x + 'px';
+                centuryMark.textContent = Math.floor(year / 100) + '世纪';
+                ruler.appendChild(centuryMark);
+            }
+        }
+
+        return ruler;
+    }
+
+    // 渲染人物
+    function renderPersons() {
+        const row = document.createElement('div');
+        row.className = 'slice-row-persons';
+        row.style.width = TOTAL_WIDTH + 'px';
+        row.style.position = 'relative';
+
+        timelineData.persons.forEach(person => {
+            const x = yearToX(person.birth);
+
+            const dot = document.createElement('div');
+            dot.className = 'person-dot';
+            dot.style.left = x + 'px';
+            dot.onclick = () => showPersonModal(person);
+            row.appendChild(dot);
+
+            const name = document.createElement('div');
+            name.className = 'person-name';
+            name.style.left = x + 'px';
+            name.textContent = person.name;
+            name.onclick = () => showPersonModal(person);
+            row.appendChild(name);
+        });
+
+        return row;
+    }
+
+    // 渲染事件
+    function renderEvents() {
+        const row = document.createElement('div');
+        row.className = 'slice-row-events';
+        row.style.width = TOTAL_WIDTH + 'px';
+        row.style.position = 'relative';
+
+        timelineData.events.forEach(event => {
+            const x = yearToX(event.year);
+
+            const diamond = document.createElement('div');
+            diamond.className = 'event-diamond';
+            diamond.style.left = x + 'px';
+            diamond.onclick = () => showEventModal(event);
+            row.appendChild(diamond);
+
+            const name = document.createElement('div');
+            name.className = 'event-name';
+            name.style.left = x + 'px';
+            name.textContent = event.name;
+            name.onclick = () => showEventModal(event);
+            row.appendChild(name);
+        });
+
+        return row;
+    }
+
+    // 渲染时代
+    function renderEras() {
+        const row = document.createElement('div');
+        row.className = 'slice-row-eras';
+        row.style.width = TOTAL_WIDTH + 'px';
+        row.style.position = 'relative';
+
+        timelineData.eras.forEach(era => {
+            const startX = yearToX(era.start);
+            const endX = yearToX(era.end);
+            const width = endX - startX;
+            if (width <= 0) return;
+
+            const block = document.createElement('div');
+            block.className = 'era-block';
+            block.style.left = startX + 'px';
+            block.style.width = width + 'px';
+            block.style.backgroundColor = era.color || '#d4c4a8';
+            block.onclick = () => showEraModal(era);
+
+            const label = document.createElement('div');
+            label.className = 'era-label';
+            label.textContent = era.name;
+            block.appendChild(label);
+            row.appendChild(block);
+        });
+
+        return row;
+    }
+
+    function renderTimeline() {
+        if (!timelineData) return;
+
+        sliceLoading.style.display = 'none';
+        sliceCanvas.style.width = TOTAL_WIDTH + 'px';
+        sliceCanvas.style.position = 'relative';
+        sliceCanvas.innerHTML = '';
+
+        // 时间标尺
+        sliceCanvas.appendChild(renderRuler());
+
+        // 人物
+        sliceCanvas.appendChild(renderPersons());
+
+        // 事件
+        sliceCanvas.appendChild(renderEvents());
+
+        // 时代
+        sliceCanvas.appendChild(renderEras());
+
+        // 默认滚动到 1800 年附近
+        if (sliceWindow) {
+            const targetScroll = yearToX(1800) - 200;
+            setTimeout(() => {
+                sliceWindow.scrollLeft = Math.max(0, targetScroll);
+            }, 100);
+        }
+    }
+
+    function initMap() {
+        const mapContainer = document.getElementById('map');
+        if (!mapContainer) return;
+        if (map) { map.remove(); map = null; currentMarkers = []; }
+        map = L.map('map', { backgroundColor: '#f5f0eb' }).setView([35, 105], 4);
+        L.tileLayer('https://webrd01.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=7&x={x}&y={y}&z={z}', {
+            attribution: '© 高德地图',
+            maxZoom: 18
+        }).addTo(map);
+
+        allWomen.forEach(woman => {
+            if (woman.latitude && woman.longitude) {
+                const lat = parseFloat(woman.latitude);
+                const lng = parseFloat(woman.longitude);
+                if (isNaN(lat) || isNaN(lng)) return;
+                const popupContent = `<div><h3>${woman.name}</h3><p>${woman.summaryShort}</p><a href="${woman.detailUrl}" target="_blank">查看详情 →</a></div>`;
+                const marker = L.marker([lat, lng]).addTo(map);
+                marker.bindPopup(popupContent);
+                currentMarkers.push(marker);
+            }
+        });
+
+        if (currentMarkers.length > 0) {
+            const group = L.featureGroup(currentMarkers);
+            map.fitBounds(group.getBounds().pad(0.2));
+        }
+        setTimeout(() => map?.invalidateSize(), 150);
+    }
+
+    function initLangButtons() {
+        const cnBtn = document.getElementById('langCn');
+        const enBtn = document.getElementById('langEn');
+        const lang = window.lang.get();
+        if (cnBtn && enBtn) {
+            if (lang === 'cn') { cnBtn.classList.add('active'); enBtn.classList.remove('active'); }
+            else { enBtn.classList.add('active'); cnBtn.classList.remove('active'); }
+            cnBtn.addEventListener('click', () => window.lang.set('cn'));
+            enBtn.addEventListener('click', () => window.lang.set('en'));
+        }
+    }
+
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.querySelector('.close-modal');
+    function closeModalFunc() { modal.style.display = 'none'; }
+    if (closeModal) closeModal.addEventListener('click', closeModalFunc);
+    window.addEventListener('click', (e) => { if (e.target === modal) closeModalFunc(); });
+
+    Promise.all([loadMapData(), loadTimelineData()]).then(([women]) => {
+        allWomen = women;
+        if (defaultView !== 'timeline') setTimeout(() => initMap(), 400);
+        initLangButtons();
+    });
+});

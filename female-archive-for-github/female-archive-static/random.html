@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机推荐 · 她们·女性档案室</title>
+    <link rel="stylesheet" href="css/random.css">
+</head>
+
+<body>
+    <!-- 语言切换栏 - 右上角 -->
+    <div class="lang-bar">
+        <button id="langCn" class="lang-btn">中文</button>
+        <button id="langEn" class="lang-btn">English</button>
+    </div>
+
+    <!-- 白色弹窗 -->
+    <div class="random-container">
+        <div class="random-header">
+            <h1 id="titleText">🎲 每日随机推荐</h1>
+        </div>
+
+        <div id="randomContent" class="random-content">
+            <div class="loading" id="loadingText">加载中</div>
+        </div>
+
+        <button id="randomAgainBtn" class="random-again-btn">🎲 再随机一位</button>
+
+        <div class="footer-links">
+            <a href="index.html" id="backHomeLink" class="footer-link">← 返回首页</a>
+            <a href="fields.html" id="browseAllLink" class="footer-link">📖 浏览全部档案库</a>
+        </div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script src="js/random.js"></script>
+</body>
+
+</html>

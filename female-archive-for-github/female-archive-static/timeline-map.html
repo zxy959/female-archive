@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>她的时空 · 时间切片</title>
+    <link rel="stylesheet" href="css/timeline-map.css">
+    <link rel="stylesheet" href="css/common.css">
+    <!-- Leaflet 地图库 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+    <div class="spacetime-container">
+        <div class="spacetime-nav">
+            <a href="index.html" class="nav-back">← 返回首页</a>
+            <h1>🌍 她的时空</h1>
+            <div class="view-toggle">
+                <button id="viewMapBtn" class="view-btn active">🗺️ 地图视图</button>
+                <button id="viewTimelineBtn" class="view-btn">📜 时间切片</button>
+            </div>
+        </div>
+
+        <!-- 地图视图 -->
+        <div id="mapView" class="view-panel active">
+            <div id="map" class="map-container"></div>
+            <div class="map-footer">
+                <p>📍 点击标记，查看人物简介 | 地图标记为关联地标</p>
+            </div>
+        </div>
+
+        <!-- 时间切片视图 -->
+        <div id="timelineView" class="view-panel">
+            <div class="slice-container">
+                <!-- 左侧固定标签 -->
+                <div class="slice-labels">
+                    <div class="label-row label-ruler"></div>
+                    <div class="label-row label-persons">✨ 人物生命</div>
+                    <div class="label-row label-events">🕊️ 运动事件</div>
+                    <div class="label-row label-eras">⏳ 时代区间</div>
+                </div>
+                <!-- 右侧可滚动内容 -->
+                <div class="slice-window" id="sliceWindow">
+                    <div class="slice-canvas" id="sliceCanvas">
+                        <div class="slice-loading" id="sliceLoading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通用弹窗 -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script src="js/timeline-map.js"></script>
+</body>
+
+</html>

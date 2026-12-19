@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>女性运动长廊 · 她们·女性档案室</title>
+    <link rel="stylesheet" href="css/movement.css">
+    <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+    <!-- 语言切换栏 -->
+    <div class="lang-bar">
+        <button id="langCn" class="lang-btn">中文</button>
+        <button id="langEn" class="lang-btn">English</button>
+    </div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <a href="index.html" class="back-home">← 返回首页</a>
+            <h1 class="page-title">✊ 女性运动长廊</h1>
+            <p class="page-subtitle">历史上的女性抗争与权利运动</p>
+            <p class="page-description">
+                从争取选举权到反对暴力，从同工同酬到身体自主。<br>
+                她们走过的路，铺成了今天的台阶。
+            </p>
+        </div>
+
+        <!-- 分类按钮 -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-type="all">📋 全部</button>
+            <button class="filter-btn" data-type="牺牲">⚡ 牺牲</button>
+            <button class="filter-btn" data-type="著作">📖 著作</button>
+            <button class="filter-btn" data-type="运动">✊ 运动</button>
+            <button class="filter-btn" data-type="立法">📜 立法</button>
+        </div>
+
+        <!-- 事件列表 -->
+        <div id="eventsList" class="events-list">
+            <div class="loading">加载中...</div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script src="js/movement.js"></script>
+</body>
+
+</html>
