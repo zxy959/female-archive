@@ -43,7 +43,7 @@
             "name": "秋瑾就义",
             "year": 1907,
             "era": "清代",
-            "url": "/movement.html?id=1",
+            "url": "movement.html?id=1",
             "description": "近代民主革命志士，中国女性解放运动先驱，为推翻清廷牺牲。"
         },
         {
@@ -51,7 +51,7 @@
             "name": "《第二性》出版",
             "year": 1949,
             "era": "新中国",
-            "url": "/movement.html?id=2",
+            "url": "movement.html?id=2",
             "description": "西蒙娜·波伏娃著，女性主义思想经典。"
         }
     ],
@@ -62,7 +62,7 @@
             "birth": 1084,
             "death": 1155,
             "era": "宋代",
-            "url": "/person.html?id=3",
+            "url": "person.html?id=3",
             "summary": "宋代婉约派词人代表，千古第一才女。"
         },
         {
@@ -71,7 +71,7 @@
             "birth": 1867,
             "death": 1934,
             "era": "清代",
-            "url": "/person.html?id=1",
+            "url": "person.html?id=1",
             "summary": "首位获得诺贝尔奖的女性，放射性研究的奠基人。"
         },
         {
@@ -80,7 +80,7 @@
             "birth": 1875,
             "death": 1907,
             "era": "清代",
-            "url": "/person.html?id=5",
+            "url": "person.html?id=5",
             "summary": "近代民主革命志士，中国女性解放运动先驱。"
         },
         {
@@ -89,7 +89,7 @@
             "birth": 1908,
             "death": 1986,
             "era": "民国时期",
-            "url": "/person.html?id=4",
+            "url": "person.html?id=4",
             "summary": "存在主义哲学家，《第二性》作者。"
         },
         {
@@ -98,7 +98,7 @@
             "birth": 1930,
             "death": null,
             "era": "新中国",
-            "url": "/person.html?id=2",
+            "url": "person.html?id=2",
             "summary": "发现青蒿素的药学家，诺贝尔奖得主。"
         }
     ]

@@ -268,6 +268,35 @@ body {
     margin-bottom: 16px;
 }
 
+/* 名言可点击：文字与作者均跳人物卡片 */
+.quote-text-link {
+    color: #4a2c2c;
+    text-decoration: none;
+    font-style: italic;
+    border-bottom: 1px dashed transparent;
+    transition: all 0.2s;
+}
+
+.quote-text-link:hover {
+    color: #842f2f;
+    border-bottom-color: #842f2f;
+}
+
+.quote-author-link {
+    display: inline-block;
+    margin-left: 8px;
+    color: #8b6b5a;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-style: normal;
+    transition: color 0.2s;
+}
+
+.quote-author-link:hover {
+    color: #842f2f;
+    text-decoration: underline;
+}
+
 /* 轮播点 */
 .quote-dots {
     display: flex;

@@ -14,39 +14,6 @@ body {
     padding: 20px;
 }
 
-/* 语言切换按钮 - 固定在右上角，不参与弹窗居中 */
-.lang-bar {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-    display: flex;
-    gap: 8px;
-}
-
-.lang-btn {
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid #e0d5cc;
-    padding: 6px 16px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.2s;
-    color: #4a2c2c;
-    font-family: inherit;
-}
-
-.lang-btn.active {
-    background: #4a2c2c;
-    color: white;
-    border-color: #4a2c2c;
-}
-
-.lang-btn:hover:not(.active) {
-    background: #f0e8e0;
-    transform: translateY(-1px);
-}
-
 /* 弹窗容器 - 居中 */
 .random-container {
     width: 380px;

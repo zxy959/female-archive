@@ -195,7 +195,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const name = document.createElement('div');
             name.className = 'person-name';
             name.style.left = x + 'px';
-            name.textContent = person.name;
+            const lifeSpan = person.death ? `${person.birth}-${person.death}` : `${person.birth}-至今`;
+            name.textContent = `${person.name}（${lifeSpan}）`;
             name.onclick = () => showPersonModal(person);
             row.appendChild(name);
         });
@@ -304,7 +305,28 @@ document.addEventListener('DOMContentLoaded', function () {
                 const lat = parseFloat(woman.latitude);
                 const lng = parseFloat(woman.longitude);
                 if (isNaN(lat) || isNaN(lng)) return;
-                const popupContent = `<div><h3>${woman.name}</h3><p>${woman.summaryShort}</p><a href="${woman.detailUrl}" target="_blank">查看详情 →</a></div>`;
+
+                // 人物文字（不显示名字标题，用文字写明该地点的人物）
+                const personText = `${woman.name}（${woman.year}）— ${woman.summaryShort}`;
+                const personLink = `<a href="${woman.detailUrl}" target="_blank">查看人物 →</a>`;
+
+                // 该地点关联的事件文字
+                let eventBlock = '';
+                if (woman.events && woman.events.length > 0) {
+                    const eventLines = woman.events.map(e =>
+                        `<li>${e.name}（${e.year}）<a href="${e.url}" target="_blank"> 查看详情 →</a></li>`
+                    ).join('');
+                    eventBlock = `<div class="map-popup-events"><strong>相关事件</strong><ul>${eventLines}</ul></div>`;
+                } else {
+                    eventBlock = `<div class="map-popup-events"><strong>相关事件</strong><p>暂无收录</p></div>`;
+                }
+
+                const popupContent = `
+                    <div class="map-popup">
+                        <div class="map-popup-person"><strong>人物</strong><p>${personText}</p>${personLink}</div>
+                        ${eventBlock}
+                    </div>
+                `;
                 const marker = L.marker([lat, lng]).addTo(map);
                 marker.bindPopup(popupContent);
                 currentMarkers.push(marker);

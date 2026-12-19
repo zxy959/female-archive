@@ -1,14 +1,14 @@
-// 全局语言管理
+// 全局语言管理 - 本站固定中文
+// （原双语切换功能已移除，统一使用中文）
 
-// 获取当前语言
+// 始终返回中文
 function getGlobalLang() {
-    return localStorage.getItem('globalLang') || 'cn';
+    return 'cn';
 }
 
-// 设置语言并刷新页面
+// 保留 set 接口以兼容各页面残留调用，但不再改变语言
 function setGlobalLang(lang) {
-    localStorage.setItem('globalLang', lang);
-    location.reload();
+    // 固定中文，不做任何切换
 }
 
 // 导出到全局

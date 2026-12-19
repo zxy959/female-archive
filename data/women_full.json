@@ -10,9 +10,10 @@
         "longitude": 2.2945,
         "locationName": "巴黎索邦大学",
         "locationType": "求学地",
-        "imageUrl": "/images/marie-curie.jpg",
-        "detailUrl": "/person.html?id=1",
-        "era": "modern"
+        "imageUrl": "images/placeholder.jpg",
+        "detailUrl": "person.html?id=1",
+        "era": "modern",
+        "events": []
     },
     {
         "id": 5,
@@ -25,8 +26,15 @@
         "longitude": 120.5802,
         "locationName": "绍兴轩亭口",
         "locationType": "就义地",
-        "imageUrl": "/images/qiu-jin.jpg",
-        "detailUrl": "/person.html?id=5",
-        "era": "modern"
+        "imageUrl": "images/placeholder.jpg",
+        "detailUrl": "person.html?id=5",
+        "era": "modern",
+        "events": [
+            {
+                "name": "秋瑾就义",
+                "year": 1907,
+                "url": "movement.html?id=1"
+            }
+        ]
     }
 ]
