@@ -5,9 +5,9 @@ document.addEventListener('DOMContentLoaded', function () {
     let allWomen = [];
     let timelineData = null;
 
-    // 时间范围：从 1000 年到 2025 年
+    // 时间范围：从 1000 年到 2026 年
     const MIN_YEAR = 1000;
-    const MAX_YEAR = 2025;
+    const MAX_YEAR = 2026;
     const YEAR_WIDTH = 5; // 1年 = 5px，200年 = 1000px
     const TOTAL_WIDTH = (MAX_YEAR - MIN_YEAR) * YEAR_WIDTH;
 
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         modalBody.innerHTML = `
             <div class="era-modal">
-                <h3>${era.name}（${era.start}-${era.end}）</h3>
+                <h3>${era.name}（${era.start}-${era.endText || era.end}）</h3>
                 <div class="modal-section">
                     <strong>✨ 本时代人物</strong>
                     <ul>${personsHtml || '<li>暂无收录</li>'}</ul>
