@@ -146,11 +146,31 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    // 根据 URL 的 id 参数，自动定位到具体事件
+    function openFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'), 10);
+        if (isNaN(id)) return;
+        const event = allEvents.find(e => e.id === id);
+        if (!event) return;
+
+        // 高亮对应卡片并滚动到位（内联样式，不改 CSS）
+        const card = document.querySelector('.event-card[data-id="' + id + '"]');
+        if (card) {
+            card.style.borderColor = '#c9a97e';
+            card.style.boxShadow = '0 0 0 3px rgba(201, 169, 126, 0.35)';
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        // 自动打开该事件的详情弹窗
+        openModal(event);
+    }
+
     // 初始化
     loadData().then(() => {
         renderEvents();
         initFilterButtons();
         initModal();
         initLangButtons();
+        openFromUrl();
     });
 });
