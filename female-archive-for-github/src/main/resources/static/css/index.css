@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #f5f0eb 0%, #e8dfd7 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* 板块容器 */
+.section-block {
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 主标题（第一个板块） */
+.main-title {
+    font-size: 2.8rem;
+    color: #4a2c2c;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+/* 主副标题 */
+.main-subtitle {
+    font-size: 1.1rem;
+    color: #6b4c4c;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+/* 按钮组 - 统一宽度 */
+.buttons-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0 auto;
+}
+
+/* 所有按钮统一宽度 240px */
+.btn {
+    background-color: #4a2c2c;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-align: center;
+    width: 240px;
+}
+
+.btn:hover {
+    background-color: #6b3e3e;
+    transform: scale(1.02);
+}
+
+/* 普通分隔线 - 纯虚线 */
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 900px;
+    margin: 24px auto;
+}
+
+.divider-line {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #d4c5b8, #d4c5b8 8px, transparent 8px, transparent 16px);
+}
+
+/* 横向三列布局 */
+.three-columns {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    max-width: 1000px;
+    margin: 48px auto;
+    flex-wrap: wrap;
+}
+
+.column-card {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 28px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.column-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-4px);
+}
+
+.column-title {
+    font-size: 1.4rem;
+    color: #4a2c2c;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.column-subtitle {
+    font-size: 0.85rem;
+    color: #8b6b5a;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.btn-column {
+    background-color: #4a2c2c;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-column:hover {
+    background-color: #6b3e3e;
+    transform: translateY(-2px);
+}
+
+.column-card {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    border-radius: 32px;
+    padding: 40px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.column-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-4px);
+}
+
+.column-title {
+    font-size: 1.6rem;
+    color: #4a2c2c;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.column-subtitle {
+    font-size: 0.95rem;
+    color: #8b6b5a;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+.btn-column {
+    background-color: #4a2c2c;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    font-size: 0.95rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-column:hover {
+    background-color: #6b3e3e;
+    transform: translateY(-2px);
+}
+
+/* 时空长廊入口（无卡片，蜿蜒时间线） */
+.spacetime-entrance {
+    text-align: center;
+    max-width: 800px;
+    margin: 24px auto 32px auto;
+    padding: 20px 20px;
+}
+
+.timeline-decoration {
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.timeline-svg {
+    width: 100%;
+    max-width: 800px;
+    height: 60px;
+    display: block;
+    margin: 0 auto;
+}
+
+.spacetime-entrance .spacetime-title {
+    font-size: 1.6rem;
+    color: #4a2c2c;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.spacetime-entrance .spacetime-subtitle {
+    font-size: 0.9rem;
+    color: #8b6b5a;
+    margin-bottom: 28px;
+}
+
+.spacetime-entrance .spacetime-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.spacetime-entrance .btn-spacetime {
+    background-color: #513c3cd0;
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    font-size: 0.95rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.spacetime-entrance .btn-spacetime:hover {
+    background-color: #6b3e3e;
+    transform: translateY(-2px);
+}
+
+/* 横条式轮播名言区 */
+.quote-carousel {
+    width: 100%;
+    background: rgba(74, 44, 44, 0.08);
+    padding: 48px 20px;
+    margin: 40px 0 0 0;
+    text-align: center;
+    border-top: 1px solid #e0d4c8;
+    border-bottom: 1px solid #e0d4c8;
+}
+
+.quote-slide {
+    max-width: 900px;
+    margin: 0 auto;
+    transition: opacity 0.5s ease;
+}
+
+.quote-text {
+    font-size: 1.1rem;
+    color: #4a2c2c;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* 轮播点 */
+.quote-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #d4c5b8;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #4a2c2c;
+}
+
+/* 底部分割线 */
+.divider-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 500px;
+    margin: 32px auto 24px auto;
+}
+
+.divider-line-bottom {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, #d4c5b8, #d4c5b8 6px, transparent 6px, transparent 12px);
+}
+
+.divider-icon-bottom {
+    font-size: 0.9rem;
+    color: #9b7b6a;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #8b6b5a;
+    font-size: 0.85rem;
+}
+
+.small {
+    font-size: 0.75rem;
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+/* 移动端适配 */
+@media (max-width: 700px) {
+    body {
+        padding: 20px 16px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .main-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .divider {
+        margin: 32px auto;
+        max-width: 90%;
+    }
+
+    .btn {
+        width: 200px;
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .buttons-vertical {
+        gap: 12px;
+    }
+
+    .three-columns {
+        flex-direction: column;
+        gap: 20px;
+        margin: 32px auto;
+    }
+    
+    .column-card {
+        min-width: auto;
+    }
+
+    .spacetime-entrance {
+        margin: 32px auto;
+        padding: 0 16px;
+    }
+    
+    .timeline-svg {
+        height: 40px;
+    }
+    
+    .spacetime-entrance .spacetime-title {
+        font-size: 1.3rem;
+    }
+    
+    .spacetime-entrance .btn-spacetime {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+}

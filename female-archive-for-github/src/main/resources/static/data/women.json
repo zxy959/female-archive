@@ -1,0 +1,146 @@
+[
+    {
+        "id": 1,
+        "name": "玛丽·斯克沃多夫斯卡",
+        "nameEn": "Marie Skłodowska",
+        "filename": "marie-sklodowska.html",
+        "era": "1867-1934",
+        "country": "波兰/法国",
+        "countryEn": "Poland/France",
+        "field": "科学",
+        "fieldEn": "Science",
+        "summary": "首位获得诺贝尔奖的女性，放射性研究的奠基人，两次诺贝尔奖得主",
+        "summaryEn": "First woman to win a Nobel Prize, pioneer of radioactivity research, twice Nobel laureate",
+        "bio": "玛丽·斯克沃多夫斯卡出生于波兰华沙，当时波兰被俄国统治，女性不能上大学。她靠做家庭教师攒钱，24岁才去到巴黎求学。在索邦大学，她以第一名毕业，后与皮埃尔·居里结婚，但她在科学界的署名永远是 M. Skłodowska Curie，从未只写「Curie」。她和皮埃尔在简陋的实验室里，从数吨沥青矿中提取出镭，开创了放射性研究的新领域。她是首位获得诺贝尔奖的女性，也是唯一一位在两个不同学科（物理和化学）都获得诺贝尔奖的科学家。一战期间，她亲自驾驶X光车到前线救助伤员。她一生坚持使用自己的波兰姓氏，从未放弃对祖国的认同。",
+        "bioEn": "Marie Skłodowska was born in Warsaw, Poland, at a time when Poland was under Russian rule and women were not allowed to attend university. She worked as a governess to save money, finally going to Paris to study at the age of 24. She graduated first in her class at the Sorbonne. Later she married Pierre Curie, but she always signed her scientific papers as M. Skłodowska Curie, never just \"Curie\". Together with Pierre, she worked in a simple shed, extracting radium from tons of pitchblende ore, founding the field of radioactivity research. She was the first woman to win a Nobel Prize and the only person to win Nobel Prizes in two different sciences (Physics and Chemistry). During World War I, she personally drove X-ray vehicles to the front lines to save wounded soldiers. She always insisted on using her Polish surname and never gave up her identity.",
+        "works": [
+            "《放射性物质的研究》（1903年，博士论文）",
+            "《放射性论》（1910年，放射性研究经典著作）",
+            "50多篇学术论文（多数以 Skłodowska Curie 署名）"
+        ],
+        "worksEn": [
+            "Research on Radioactive Substances (1903, doctoral thesis)",
+            "Treatise on Radioactivity (1910, classic work on radioactivity)",
+            "Over 50 academic papers (mostly signed as Skłodowska Curie)"
+        ],
+        "representativeWorks": [
+            "1898年 宣布发现钋（以祖国波兰命名）",
+            "1898年 宣布发现镭",
+            "1903年 获得诺贝尔物理学奖",
+            "1911年 获得诺贝尔化学奖（单独获得）",
+            "1914-1918年 发明并驾驶X光车，救助前线伤员"
+        ],
+        "representativeWorksEn": [
+            "1898: Discovered polonium (named after her homeland Poland)",
+            "1898: Discovered radium",
+            "1903: Won Nobel Prize in Physics",
+            "1911: Won Nobel Prize in Chemistry (alone)",
+            "1914-1918: Invented and drove X-ray vehicles to treat wounded soldiers"
+        ],
+        "quotes": [
+            "我从来不曾有过幸运，将来也永远不指望幸运，我的最高原则是：不论对任何困难，都决不屈服。",
+            "生活中没有什么可怕的事物，只有需要理解的事物。",
+            "在科学中，我们应该关注事实，而不是人。",
+            "我属于波兰，永远如此。——她在信件中多次这样写",
+            "她给女儿的签名信落款总是：M. Skłodowska Curie，从未只写「Curie」"
+        ],
+        "quotesEn": [
+            "I never had any luck, nor do I ever expect to have it. My highest principle is: never give in to any difficulty.",
+            "Nothing in life is to be feared, it is only to be understood.",
+            "In science, we must be interested in things, not in persons.",
+            "I belong to Poland, forever.— she wrote many times in letters",
+            "Her letters to her daughter were always signed: M. Skłodowska Curie, never just \"Curie\""
+        ],
+        "moments": [
+            "华沙的地下大学（1885-1891）：波兰被俄国统治，女性被禁止进入大学。她白天做家教赚钱，晚上偷偷去「流动大学」——一个地下教育网络。老师在私人住宅里授课，随时准备躲避俄国密探。那是她科学之路的起点。",
+            "巴黎的阁楼（1891-1893）：24岁，她带着仅有的积蓄来到巴黎。住在没有暖气、没有电灯的阁楼里，冬天冷到把椅子压在被子睡觉。她在索邦大学以第一名毕业，教授说她「像一块被点燃的石头」。",
+            "镭的诞生（1898-1902）：在漏雨的棚屋里，她和皮埃尔每天搅拌沸腾的沥青矿渣，浓烟刺鼻，手上全是灼伤。四年后，她从数吨矿石中提取出十分之一克的纯镭盐。那晚，他们走进实验室，看到玻璃瓶中的镭发出幽蓝色的微光。多年后她回忆：「那是我一生中最美的时刻。」",
+            "两次诺贝尔奖（1903、1911）：1903年，她成为首位获得诺贝尔奖的女性。1911年，她单独获得诺贝尔化学奖。她是唯一一位在两个不同学科获诺贝尔奖的科学家。但颁奖时，有媒体仍称她为「皮埃尔的太太」。她从未公开回应，只在签名上坚持写下自己的名字。",
+            "战场上的X光车（1914-1918）：一战爆发，她意识到X光可以救助伤员。她自学解剖学，亲自驾驶改装的面包车到前线，教士兵使用设备。人们叫她「小个子女人」，没人知道她是诺贝尔奖得主。她在战火中奔波四年，从未退缩。",
+            "晚年与遗产：她晚年因长期接触放射性物质患上白血病。她的实验室笔记至今仍有放射性，被保存在铅盒里。想翻阅的人必须穿防护服。那些潦草的字迹里，还藏着多少没被发现的思考？"
+        ],
+        "momentsEn": [
+            "Underground University in Warsaw (1885-1891): Poland was under Russian rule, women were forbidden from attending university. She worked as a tutor during the day and secretly studied at the \"Flying University\" — an underground education network. Classes were held in private homes, always ready to evade Russian spies. This was the beginning of her scientific journey.",
+            "The Paris Attic (1891-1893): At 24, she came to Paris with her meager savings. She lived in an attic with no heating or electricity, so cold in winter that she piled chairs on her bed for warmth. She graduated first in her class at the Sorbonne; her professor said she was \"like a stone that had caught fire\".",
+            "The Birth of Radium (1898-1902): In a leaky shed, she and Pierre stirred boiling pitchblende every day, breathing acrid smoke, their hands burned. After four years, she extracted one-tenth of a gram of pure radium salt from tons of ore. That night, they entered the laboratory and saw the radium glowing blue in the dark. Years later she recalled: \"That was the most beautiful moment of my life.\"",
+            "Two Nobel Prizes (1903, 1911): In 1903, she became the first woman to win a Nobel Prize. In 1911, she won the Nobel Prize in Chemistry alone. She is the only person to win Nobel Prizes in two different sciences. But when she was awarded, some media still called her \"Pierre's wife\". She never publicly responded, only insisting on signing her own name.",
+            "X-ray Vehicles on the Battlefield (1914-1918): When World War I broke out, she realized X-rays could save wounded soldiers. She taught herself anatomy, personally drove converted trucks to the front lines, and trained soldiers to use the equipment. People called her \"the little woman\" — no one knew she was a Nobel laureate. She worked tirelessly for four years on the battlefield.",
+            "Later Years and Legacy: In her later years, she developed leukemia from long-term exposure to radioactive materials. Her laboratory notebooks are still radioactive today, kept in lead-lined boxes. Anyone who wishes to view them must wear protective clothing. How many undiscovered thoughts remain in those handwritten pages?"
+        ],
+        "today": "如果她活到今天，她会告诉每一个年轻的科学工作者：「用你自己的名字。」她的一生证明，一个女性不需要依附任何人，也能站在科学的最前沿。她的坚持，依然在每一个选择「用自己的名字」的人心中回响。",
+        "todayEn": "If she lived today, she would tell every young scientist: \"Use your own name.\" Her life proved that a woman does not need to rely on anyone to stand at the forefront of science. Her persistence still echoes in the hearts of everyone who chooses to \"use their own name.\"",
+        "remaining": "她的祖国波兰，在她生前从未独立。她以「钋」为元素命名，让波兰永远留在元素周期表上。但她的华沙故居，如今是什么样子？那些她资助过的波兰学生，后来去了哪里？这些细节，或许还藏在某封信里，等待被找到。",
+        "remainingEn": "Her homeland Poland was never independent during her lifetime. She named the element \"polonium\" after Poland, ensuring her country would remain on the periodic table forever. But what does her former home in Warsaw look like today? Where did the Polish students she supported go? These details may still be hidden in some letter, waiting to be discovered.",
+        "image": "images/placeholder.jpg"
+    },
+    {
+        "id": 5,
+        "name": "秋瑾",
+        "nameEn": "Qiu Jin",
+        "filename": "qiu-jin.html",
+        "era": "1875-1907",
+        "country": "中国",
+        "countryEn": "China",
+        "field": "政治/社会",
+        "fieldEn": "Politics/Society",
+        "summary": "近代民主革命志士，中国女性解放运动先驱",
+        "summaryEn": "Modern democratic revolutionary, pioneer of Chinese women's liberation movement",
+        "bio": "秋瑾，浙江绍兴人，出身于官宦家庭。她从小崇拜岳飞、文天祥等英雄人物，性格豪爽，习文练武。1904年，她不顾丈夫反对，自费赴日留学，在东京结识了孙中山、黄兴等人，加入同盟会，成为浙江分会主盟人。回国后，她创办《中国女报》，提倡女权，宣传革命。1907年，她与徐锡麟组织光复军，准备在浙江、安徽同时起义。事泄后，徐锡麟在安庆遇难，秋瑾拒绝撤离，说「革命要流血才会成功」。7月15日，她在绍兴轩亭口从容就义，年仅32岁。",
+        "bioEn": "Qiu Jin was born in Shaoxing, Zhejiang, into an official family. From childhood, she admired heroes like Yue Fei, Wen Tianxiang, and Hua Mulan. She was bold and spirited, studying both literature and martial arts. In 1904, against her husband's opposition, she self-funded her studies in Japan. In Tokyo, she met Sun Yat-sen, Huang Xing, and others, joining the Tongmenghui and becoming the head of the Zhejiang branch. After returning to China, she founded the \"Chinese Women's Journal\" to advocate for women's rights and promote revolution. In 1907, she organized the Restoration Army with Xu Xilin, planning simultaneous uprisings in Zhejiang and Anhui. When the plot was exposed, Xu Xilin was killed in Anqing. Qiu Jin refused to flee, saying: \"Revolution requires blood to succeed.\" On July 15, she was executed at Xuantingkou in Shaoxing at the age of 32.",
+        "works": [
+            "《秋瑾诗词集》（遗作，后人辑录）",
+            "《中国女报》（1907年创办，提倡女权、宣传革命）",
+            "《敬告中国二万万女同胞》（文章）",
+            "《警告我同胞》（文章）"
+        ],
+        "worksEn": [
+            "Qiu Jin Poetry Collection (posthumous, compiled by later generations)",
+            "Chinese Women's Journal (founded 1907, advocating women's rights and revolution)",
+            "To China's Two Hundred Million Women (essay)",
+            "Warning to My Compatriots (essay)"
+        ],
+        "representativeWorks": [
+            "1904年 自费赴日留学，成为近代中国最早的女留学生之一",
+            "1905年 加入同盟会，任浙江分会主盟人",
+            "1907年 创办《中国女报》",
+            "1907年 组织光复军起义，就义于绍兴轩亭口"
+        ],
+        "representativeWorksEn": [
+            "1904: Self-funded study in Japan, one of the earliest Chinese women to study abroad",
+            "1905: Joined Tongmenghui, became head of Zhejiang branch",
+            "1907: Founded Chinese Women's Journal",
+            "1907: Organized Restoration Army uprising, died a martyr at Xuantingkou, Shaoxing"
+        ],
+        "quotes": [
+            "休言女子非英物，夜夜龙泉壁上鸣。——《鹧鸪天》",
+            "身不得，男儿列，心却比，男儿烈。——《满江红·小住京华》",
+            "拼将十万头颅血，须把乾坤力挽回。——《黄海舟中日人索句并见日俄战争地图》",
+            "革命要流血才会成功。——就义前遗言",
+            "我此番赴死，是为革命。中国妇女还没有为革命流过血，就从我秋瑾开始。——就义前所言"
+        ],
+        "quotesEn": [
+            "Do not say women are not heroes, my sword sings on the wall every night.— From Partridge in the Sky",
+            "Though not born a man, my heart burns fiercer than any man's.— From River All Red",
+            "I would give a hundred thousand heads to turn the tide of history.— From On the Yellow Sea",
+            "Revolution requires blood to succeed.— Last words",
+            "I go to death for revolution. No Chinese woman has yet shed blood for revolution—let it begin with me.— Words before execution"
+        ],
+        "moments": [
+            "东渡日本（1904年）：她变卖首饰，抛下年幼的子女，独自登上去日本的轮船。丈夫在岸上喊她回来，她没有回头。她在船上写下了「身不得，男儿列，心却比，男儿烈」。",
+            "创办《中国女报》（1907年）：在上海创办《中国女报》，发刊词中写道：「女子当有学问，求自立。」她用自己的稿费维持报刊，虽只出两期，却点燃了无数女性的心。",
+            "大通学堂的最后时刻（1907年7月）：清军包围学堂，众人劝她撤离。她遣散学生，自己持枪留守。被捕后，坚不吐供，只在纸上写下「秋风秋雨愁煞人」。",
+            "轩亭口就义（1907年7月15日）：身穿白色长衫，从容走向刑场。行刑前问监斩官：「可否不脱衣？」监斩官默许。她昂首就义，时年32岁。"
+        ],
+        "momentsEn": [
+            "Journey to Japan (1904): She sold her jewelry, left her young children behind, and boarded a ship to Japan alone. Her husband called from the shore for her to return, but she never looked back. On the ship, she wrote: \"Though not born a man, my heart burns fiercer than any man's.\"",
+            "Founding Chinese Women's Journal (1907): She founded the Chinese Women's Journal in Shanghai, writing in its inaugural issue: \"Women must seek education and independence.\" She funded the journal herself. Though only two issues were published, it ignited countless women's hearts.",
+            "The Last Moment at Datong School (July 1907): Qing soldiers surrounded the school. Others urged her to flee. She dismissed her students and stayed behind, rifle in hand. After her arrest, she refused to confess, writing only: \"The autumn wind and rain are too sorrowful.\"",
+            "Martyrdom at Xuantingkou (July 15, 1907): Dressed in a white gown, she walked calmly to the execution ground. Before her death, she asked the execution official: \"May I keep my clothes on?\" He silently nodded. She was executed at the age of 32."
+        ],
+        "today": "如果她活到今天，她可能会是一个在社交媒体上振臂高呼的女性领袖，用文字和行动唤醒更多人。她「休言女子非英物」的声音，依然在每一个为平等而战的女性心中回响。",
+        "todayEn": "If she lived today, she might be a female leader raising her voice on social media, awakening people through words and actions. Her cry of \"Do not say women are not heroes\" still echoes in the hearts of every woman fighting for equality.",
+        "remaining": "她的遗骨几经迁葬，最终安放在杭州西湖孤山脚下。西泠桥畔，与她相伴的是苏小小和武松墓。每年清明，仍有不少人去祭拜。她生前未竟的事业，后来的人替她走了下去。",
+        "remainingEn": "Her remains were moved several times and finally rest at the foot of Solitary Hill by West Lake in Hangzhou. Beside her lie the graves of Su Xiaoxiao and Wu Song. Every Qingming Festival, many still come to pay tribute. The cause she left unfinished was carried on by those who came after.",
+        "image": "images/placeholder.jpg"
+    }
+]
